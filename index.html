@@ -48,7 +48,7 @@ section{padding-block:clamp(28px,4vw,48px)}
 .th{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
 .cards .th{margin-bottom:10px}
 svg.th{border-color:transparent}.ci{width:22px;height:22px;flex:none}.cats b{display:flex;gap:10px;align-items:center}.cats .sub{padding-left:32px}
-.lang{margin-left:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:600;cursor:pointer;white-space:nowrap}.lang:hover{background:var(--soft)}
+.lang{display:flex;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:10px}.lang button{min-height:38px;padding:6px 12px;border:0;border-radius:7px;background:none;color:var(--sub);font-weight:600;cursor:pointer;white-space:nowrap}.lang button:hover{color:var(--ink)}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lt{white-space:pre-wrap;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:10px;padding:16px;margin:16px 0 0;min-height:200px;word-break:normal}
 .cr{list-style:none;margin:16px 0 0;padding:0}.cr li{border-top:1px solid var(--line);padding:10px 0}.cr a{margin-right:12px}
 .row{display:grid;grid-template-columns:112px minmax(0,1fr) auto 44px;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);position:relative}
@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 </style></head><body>
 <a class="skip" href="#main" id="skip"></a>
 <header><div class="w"><a class="logo" href="#today"></a><nav id="nav"></nav>
-<form role="search" id="sf"><input type="search" id="q" autocomplete="off"></form><button class="lang" type="button" id="lang"></button></div></header>
+<form role="search" id="sf"><input type="search" id="q" autocomplete="off"></form><div class="lang" role="group" id="lang"><button type="button" lang="ko" data-l="ko">한국어</button><button type="button" lang="en" data-l="en">English</button></div></div></header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="w"><p id="ft"></p></div></footer>
 <div id="live" role="status"></div>
@@ -248,7 +248,7 @@ function shell(){
  document.documentElement.lang=L;$('#skip').textContent=t('본문으로 건너뛰기','Skip to content');$('.logo').textContent=name();
  $('#nav').setAttribute('aria-label',t('주요 메뉴','Main menu'));$('#nav').innerHTML=[['today','오늘','Today'],['browse','찾아보기','Browse'],['history','기록','History'],['saved','담은 도구','Saved'],['guide','안내','About']].map(([h,a,b])=>`<a href="#${h}">${t(a,b)}</a>`).join('');
  $('#q').placeholder=t('예: PDF, 메모, 안드로이드','Try PDF, notes, Android');$('#q').setAttribute('aria-label',t('도구 검색','Search tools'));
- $('#lang').textContent=t('English','한국어');$('#lang').lang=t('en','ko');
+ $('#lang').setAttribute('aria-label',t('언어','Language'));for(const b of $('#lang').children)b.setAttribute('aria-pressed',b.dataset.l===L);
  $('#ft').textContent=(D?t(md(D.date)+' 기준. ','As of '+md(D.date)+'. '):'')+t('별은 인기를 보여 줄 뿐 안전이나 품질을 보증하지 않아요. 설치하기 전에 공식 저장소를 확인하세요. GitHub와 관련 없는 개인 페이지예요.','Stars show popularity, not safety or quality. Check the official repository before installing. This is a personal page, not affiliated with GitHub.');
  if(REPO)$('#ft').insertAdjacentHTML('beforeend',` <a href="${REPO}/issues/new">${t('잘못된 내용·이미지 신고','Report a mistake or image')}</a>`)}
 const pos={};let cur='';
@@ -264,7 +264,7 @@ function go(keep){
 let nav='pop',typing=false;
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(a){nav='link';if(!a.closest('.chips')&&a.closest('nav,.logo,.cats')){st.q='';$('#q').value=''}}
- if(e.target.id==='lang'){L=t('en','ko');try{localStorage.setItem('gh-lang',L)}catch{}try{const u=new URL(location);u.searchParams.set('lang',L);history.replaceState(history.state,'',u)}catch{}const y=scrollY;shell();if(D){go(true);scrollTo(0,y)}return}
+ if(e.target.dataset.l){if(e.target.dataset.l===L)return;L=e.target.dataset.l;try{localStorage.setItem('gh-lang',L)}catch{}try{const u=new URL(location);u.searchParams.set('lang',L);history.replaceState(history.state,'',u)}catch{}const y=scrollY;shell();if(D){go(true);scrollTo(0,y)}return}
  const s=e.target.closest('[data-save]');if(s){const n=s.dataset.save,on=!saved.includes(n);saved=on?[n,...saved]:saved.filter(x=>x!==n);try{localStorage.setItem('gh-saved',JSON.stringify(saved))}catch{}document.querySelectorAll('[data-save]').forEach(b=>b.dataset.save===n&&b.setAttribute('aria-pressed',on));$('#live').textContent=on?t('담았어요','Saved'):t('담은 도구에서 뺐어요','Removed from saved')}
  const c=e.target.closest('[data-copy]');if(c)navigator.clipboard.writeText(c.dataset.copy).then(()=>c.textContent=t('복사됨','Copied'),()=>c.textContent=t('복사 실패','Copy failed')).then(()=>setTimeout(()=>c.textContent=t('복사','Copy'),1600));
  if(e.target.id==='more'){const i=st.n;st.n+=30;list();$('#ls').children[i]?.querySelector('a').focus()}
