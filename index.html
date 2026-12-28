@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>깃허브 인기 도구함</title>
-<meta name="description" content="GitHub에서 인기 있는 오픈소스 도구를 매일 모아 한국어와 영어로 정리해요. Popular open-source tools, updated daily in Korean and English.">
+<title>깃허브 인기 도구함 - 요즘 뜨는 무료 앱과 도구</title>
+<meta name="description" content="GitHub에서 요즘 뜨는 무료 앱과 도구를 매일 모아 쉬운 말로 설명해요. 무엇을 하는 도구인지, 필요한 것과 주의할 점을 화면과 함께 볼 수 있어요.">
 <meta name="claude:search" content="A bilingual Korean and English directory of popular GitHub repositories, updated daily. People see which repos gained the most stars today, browse 14 categories, search and filter by licence, open a detail page with screenshots, setup steps and cautions, look back by date and save tools for later. White, app-store style pages with large screenshots and one brick-red accent; like a GitHub trending or tool discovery site.">
 <link rel="canonical" href="https://cherryzp9094.github.io/popular-github-tools/"><meta property="og:url" content="https://cherryzp9094.github.io/popular-github-tools/"><meta property="og:type" content="website"><meta property="og:title" content="깃허브 인기 도구함 · Popular GitHub Tools"><meta property="og:description" content="GitHub에서 인기 있는 무료 공개 도구를 쉬운 말로 소개해요. Popular free tools on GitHub, explained in plain words."><meta property="og:image" content="https://cherryzp9094.github.io/popular-github-tools/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c23c17'/%3E%3Cpath d='M16 5l3.300 7 7.700.900-5.700 5.200 1.600 7.600L16 21.900l-6.900 3.800 1.600-7.600L5 12.900l7.700-.900z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 <a class="skip" href="#main" id="skip"></a>
 <header><div class="w"><a class="logo" href="#today"></a><nav id="nav"></nav>
 <form role="search" id="sf"><input type="search" id="q" autocomplete="off"></form><div class="lang" role="group" id="lang"><button type="button" lang="ko" data-l="ko">한국어</button><button type="button" lang="en" data-l="en">English</button></div></div></header>
-<main id="main" tabindex="-1"></main>
+<main id="main" tabindex="-1"></main><noscript><div class="w"><h1>요즘 뜨는 무료 앱과 도구</h1><p>GitHub에 공개된 무료 도구를 매일 모아 쉬운 말로 설명해요.</p><p><a href="https://cherryzp9094.github.io/popular-github-tools/list/">전체 도구 목록</a> · <a href="https://cherryzp9094.github.io/popular-github-tools/en/list/" lang="en">All tools in English</a></p></div></noscript>
 <footer><div class="w"><p id="ft"></p></div></footer>
 <div id="live" role="status"></div>
 <script>
@@ -257,7 +257,7 @@ function shell(){
  $('#q').placeholder=t('예: PDF, 메모, 안드로이드','Try PDF, notes, Android');$('#q').setAttribute('aria-label',t('도구 검색','Search tools'));
  $('#lang').setAttribute('aria-label',t('언어','Language'));for(const b of $('#lang').children)b.setAttribute('aria-pressed',b.dataset.l===L);
  $('#ft').textContent=(D?t(md(D.date)+' 기준. ','As of '+md(D.date)+'. '):'')+t('별은 인기를 보여 줄 뿐 안전이나 품질을 보증하지 않아요. 설치하기 전에 공식 저장소를 확인하세요. GitHub와 관련 없는 개인 페이지예요.','Stars show popularity, not safety or quality. Check the official repository before installing. This is a personal page, not affiliated with GitHub.');
- if(REPO)$('#ft').insertAdjacentHTML('beforeend',` <a href="${REPO}/issues/new">${t('잘못된 내용·이미지 신고','Report a mistake or image')}</a>`)}
+ if(REPO)$('#ft').insertAdjacentHTML('beforeend',` <a href="${L==='ko'?'':'en/'}list/">${t('전체 도구 목록','All tools')}</a> <a href="${REPO}/issues/new">${t('잘못된 내용·이미지 신고','Report a mistake or image')}</a>`)}
 const pos={};let cur='';
 function go(keep){
  const [h0,qs]=location.hash.slice(1).split('?'),h=h0||'today';if(h==='main')return;
@@ -265,7 +265,7 @@ function go(keep){
  if(h!==cur&&cur)pos[cur]=scrollY;const back=h in pos&&nav==='pop';
  let v=h,ti=name();if(h.startsWith('r-')){V.repo(h.slice(2));v='browse';if(byId[h.slice(2)])ti=short(byId[h.slice(2)])+' - '+ti}
  else if(h.startsWith('l-')){V.lic(h.slice(2));v='guide'}else if(h==='browse'||h.startsWith('c-')){const c=h==='browse'?'':h.slice(2);if(c!==st.cat||!cur)st.n=30;st.cat=c;V.browse();v='browse'}else if(/^rank(-(app|ai|dev))?$/.test(h)){V.rank(h.slice(5));v='rank'}else{if(!Object.hasOwn(V,h)||h==='repo'||h==='lic')v='today';V[v]();if(v==='credits')v='guide'}
- document.title=ti;document.body.dataset.v=v;
+ if(v==='today')ti+=t(' - 요즘 뜨는 무료 앱과 도구',' - Free apps and tools people love');document.title=ti;document.body.dataset.v=v;
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(keep!==true){scrollTo(0,back?pos[h]:0);if(cur&&!typing)M.focus({preventScroll:true})}cur=h;nav='pop'}
 let nav='pop',typing=false;
