@@ -1,4 +1,6 @@
-# 깃허브 인기 도구함 · Popular GitHub Tools
+# 체리픽 · Cherrypick
+
+깃허브 인기 도구함 · Popular GitHub Tools
 
 GitHub에서 인기 있는 무료 공개 도구를 쉬운 말로 소개하는 페이지예요. 매일 갱신해요.
 Popular free tools on GitHub, explained in plain words. Updated daily.
